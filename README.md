@@ -1,6 +1,6 @@
 <!-- ═══════════════════ BOOT SEQUENCE ═══════════════════ -->
 <p align="center">
-  <img src="./assets/hud-banner.svg" width="100%" alt="HUD banner" />
+  <img src="./assets/hud-banner.svg?v=3" width="100%" alt="HUD banner" />
 </p>
 
 <p align="center">
@@ -12,7 +12,85 @@
   <a href="mailto:camciokancan@gmail.com"><img src="https://img.shields.io/badge/Comms_Channel-0D1117?style=for-the-badge&logo=gmail&logoColor=00E5FF" /></a>
   <img src="https://img.shields.io/badge/Istanbul,_TR-0D1117?style=for-the-badge&logo=googlemaps&logoColor=00E5FF" />
   <img src="https://komarev.com/ghpvc/?username=Tilhium&style=for-the-badge&color=0D1117&label=VISITORS+DETECTED" />
+  <br/>
+  <img src="https://img.shields.io/badge/Open_to-Internships_%C2%B7_Part--time_roles-00E5FF?style=for-the-badge&labelColor=0D1117" />
 </p>
+
+<br/>
+
+## `◉ QUICK BRIEF`
+
+> **4th-year Computer Engineering student (Class of 2027) based in Istanbul.**
+> I build end-to-end systems where **AI, embedded Linux and full-stack software** meet —
+> from explainable ML models and local-LLM agents to custom Linux images and real-time dashboards.
+> Currently in the **YÖK Digital University AI School (2026–2027)**.
+
+<br/>
+
+## `◉ FEATURED OPERATIONS`
+
+<table>
+<tr>
+<td width="33%" valign="top">
+
+### 🧠 Churn & Retention Analytics
+**Explainable machine learning**
+
+Predicts which customers are likely to leave with **XGBoost**, explains every prediction with **SHAP**, and turns the results into plain-language retention advice with a **local LLM**.
+
+`Python` `XGBoost` `SHAP` `Ollama`
+
+🔒 **Private repository** — code walkthrough & demo [**on request**](mailto:camciokancan@gmail.com?subject=Churn%20%26%20Retention%20Analytics%20demo)
+
+</td>
+<td width="33%" valign="top">
+
+### 🛰️ Tilth Detection System
+**Edge AI · embedded Linux**
+
+Command & control simulation of a UAV ↔ ground-station link: a custom **Buildroot** Linux (TilthOS) sends **AES-256** encrypted telemetry, **YOLOv8** detects targets, and a **React** dashboard shows it all live.
+
+`C` `Buildroot` `YOLOv8` `Node.js` `React`
+
+[**→ View project**](https://github.com/Tilhium/Tilth-Detection-Project)
+
+</td>
+<td width="33%" valign="top">
+
+### 🤖 Distributed AI Dev Platform
+**Multi-agent LLM system · team project**
+
+An **orchestrator agent** splits a software requirement into tasks and assigns them to **sub-agents** running local LLMs on other PCs. Built by a team with Scrum; I own the contract, requirements and setup docs.
+
+`FastAPI` `Ollama` `React` `TypeScript` `Tailscale`
+
+[**→ View project**](https://github.com/Tilhium/dap_test)
+
+</td>
+</tr>
+</table>
+
+<details>
+<summary><b>🛰️ Tilth Detection — architecture</b></summary>
+<br/>
+
+```mermaid
+%%{init: {'theme':'dark', 'themeVariables': {'primaryColor':'#0D1117','primaryBorderColor':'#00E5FF','primaryTextColor':'#E6F7FF','lineColor':'#00E5FF','clusterBkg':'#07131C','clusterBorder':'#5FB8C9'}}}%%
+flowchart LR
+  subgraph EDGE["🛰️ EDGE NODE — TilthOS"]
+    D["C daemon<br/>reads /proc/loadavg"]
+  end
+  subgraph GCS["🏢 GROUND CONTROL STATION"]
+    V["YOLOv8 vision<br/>Python + OpenCV"]
+    S["Command server<br/>Node.js + Express"]
+    UI["C2 dashboard<br/>React + Vite"]
+  end
+  D -- "AES-256-CBC · TCP :4000" --> S
+  V -- "Socket.io :3000 · token auth" --> S
+  S -- "live sync" --> UI
+```
+
+</details>
 
 <br/>
 
@@ -40,54 +118,14 @@ On the data side I work on **explainable ML** — XGBoost models made readable w
 
 <br/>
 
-## `◉ PRIMARY OPERATIONS`
-
-### 🛰️ TilthOS & ZDuruOS — custom embedded Linux
-
-> Minimal Linux systems built from scratch with **Buildroot**, running under QEMU / VirtualBox,
-> with **kernel modules** and **encrypted telemetry daemons written in C**.
-
-TilthOS powers the edge side of the **[Tilth Detection System](https://github.com/Tilhium/Tilth-Detection-Project)**,
-an Edge-AI Command & Control simulation that models a UAV ↔ ground-station link:
-
-```mermaid
-%%{init: {'theme':'dark', 'themeVariables': {'primaryColor':'#0D1117','primaryBorderColor':'#00E5FF','primaryTextColor':'#E6F7FF','lineColor':'#00E5FF','clusterBkg':'#07131C','clusterBorder':'#5FB8C9'}}}%%
-flowchart LR
-  subgraph EDGE["🛰️ EDGE NODE — TilthOS"]
-    D["C daemon<br/>reads /proc/loadavg"]
-  end
-  subgraph GCS["🏢 GROUND CONTROL STATION"]
-    V["YOLOv8 vision<br/>Python + OpenCV"]
-    S["Command server<br/>Node.js + Express"]
-    UI["C2 dashboard<br/>React + Vite"]
-  end
-  D -- "AES-256-CBC · TCP :4000" --> S
-  V -- "Socket.io :3000 · token auth" --> S
-  S -- "live sync" --> UI
-```
-
-### 🧠 Churn & Retention Analytics — explainable ML
-
-> Customer churn prediction with **XGBoost**, explained feature by feature with **SHAP**,
-> and turned into plain-language retention insights by a **local LLM**.
-
-### 🤖 Distributed Multi-Agent Software Platform — team project
-
-> An **orchestrator agent** breaks a software requirement into tasks, scores sub-agents by their measured
-> capabilities and assigns the work to worker PCs running local LLMs over **Tailscale**. Built with Scrum.
-> I own the project contract, requirements and setup documentation.
-> **[→ repository](https://github.com/Tilhium/dap_test)**
-
-<br/>
-
 ## `◉ MISSION LOG`
 
 | Codename | Briefing | Tech | Status |
 |---|---|---|---|
+| **Churn & Retention Analytics** | XGBoost churn model + SHAP explainability + local-LLM retention reports | `Python` `XGBoost` `SHAP` `Ollama` | 🔒 `PRIVATE` |
 | [**Tilth Detection**](https://github.com/Tilhium/Tilth-Detection-Project) | Edge-AI C2 simulation: TilthOS, AES-256 telemetry, YOLOv8 detection, React tactical dashboard | `C` `Buildroot` `YOLOv8` `Node.js` `React` | 🟢 `DEPLOYED` |
 | [**Distributed AI Platform**](https://github.com/Tilhium/dap_test) | Orchestrator + sub-agent architecture distributing software tasks to local LLM workers | `FastAPI` `SQLAlchemy` `Ollama` `React` `TS` | 🟡 `IN PROGRESS` |
 | **ZDuruOS** | Second Buildroot-based minimal Linux with kernel modules and encrypted telemetry | `C` `Buildroot` `QEMU` | 🔒 `CLASSIFIED` |
-| **Churn & Retention Analytics** | XGBoost churn model + SHAP explainability + local-LLM insight reports | `Python` `XGBoost` `SHAP` `Ollama` | 🔒 `CLASSIFIED` |
 | **F.R.I.D.A.Y.** | Personal voice assistant | `Python` `LLM` | 🔒 `CLASSIFIED` |
 | **Local File Summarizer** | Ollama agent that reads and summarizes files on the local disk | `Python` `Ollama` | 🔒 `CLASSIFIED` |
 | [**Focus**](https://github.com/Tilhium/Focus_Productivity_App) | Desktop productivity app: tasks, Pomodoro stats, book & anime tracking, Notion-style wiki, semantic search with embeddings | `FastAPI` `sqlite-vec` `pywebview` | 🟢 `DEPLOYED` |
@@ -97,7 +135,7 @@ flowchart LR
 | **Modular Encryption Suite** | Collection of modular encryption projects | `C` `Python` | 🔒 `CLASSIFIED` |
 | [**Podcast Player**](https://github.com/Tilhium/PodcastPlayer-App) | Cross-platform podcast player | `Flutter` `Dart` | 🟢 `DEPLOYED` |
 
-<sub>🔒 `CLASSIFIED` = not public yet.</sub>
+<sub>🔒 `PRIVATE` / `CLASSIFIED` = not public — happy to walk through the code on request.</sub>
 
 <br/>
 
